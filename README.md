@@ -8,7 +8,7 @@
 
 · Supervised Instruction fine-tuning · Databricks Dolly 15K · Qwen2.5-0.5B
 
-[Results](#test-results) · [Example prediction](#where-the-model-struggled) · [Data preparation](#data-preparation) · [Training](#training-and-checkpoint-selection) · [Next steps](#next-steps)
+[Understanding Data](#Understanding-Data) [Evaluation Metrics](#Comparing-Evaluation-Metrics-Test-results)  [Results](#test-results) · [where the model struggled](#where-the-model-struggled) · [Data preparation](#data-preparation) · [Training](#training-and-checkpoint-selection) · [Key Observations](#Key-Observations)  · [Loss Metrics](#Information-about-Loss-metrics)
 
 ## Introduction
 
@@ -160,7 +160,7 @@ The experiment ran in a **Kaggle Notebook on a CUDA GPU**. A manual PyTorch trai
 
 ---
 
-### Output
+### Information about Loss metrics
 
 #### Training and Validation Loss
 
