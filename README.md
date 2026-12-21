@@ -6,28 +6,72 @@
 ![Kaggle GPU](https://img.shields.io/badge/Kaggle-GPU-087EA4?logo=kaggle&logoColor=white)
 ![LoRA rank 8](https://img.shields.io/badge/LoRA-Rank_8-6366F1)
 
-**Aryan Goyal** · Supervised fine-tuning · Databricks Dolly 15K
+· Supervised Instruction fine-tuning · Databricks Dolly 15K · Qwen2.5-0.5B
 
 [Results](#test-results) · [Example prediction](#where-the-model-struggled) · [Data preparation](#data-preparation) · [Training](#training-and-checkpoint-selection) · [Next steps](#next-steps)
 
 ## Introduction
 
-Can a small language model learn to follow instructions more reliably if we update only a fraction of its weights? This experiment used **Low-Rank Adaptation (LoRA)** to fine-tune the base version of [Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B) on human-written instructions from [Databricks Dolly 15K](https://huggingface.co/datasets/databricks/databricks-dolly-15k).
+- Can a small language model learn to follow instructions more reliably if we update only a fraction of its weights? 
+- This experiment used **Low-Rank Adaptation (LoRA)** to fine-tune the base version of [Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B) on human-written instructions from [Databricks Dolly 15K](https://huggingface.co/datasets/databricks/databricks-dolly-15k).
 
-LoRA kept all 494,032,768 original parameters frozen and trained 540,672 additional parameters in the attention layers. The same model could then answer each test prompt with the adapter switched off or on.
+LoRA kept all 494,032,768 original parameters frozen of base Model and trained 540,672 additional parameters (i.e 0.1093% of Total Parameters) in the attention layers. The same model could then answer each test prompt with the adapter switched off or on.
 
----
 #### Summarizing Overall Results
 
 > [!IMPORTANT]
-> **The adapter reduced test loss by 4.00% and raised ROUGE-L from 0.2584 to 0.3006.** The model assigned higher probability to reference answers on average. A classification example below shows why better scores alone cannot establish more reliable instruction following.
+> **The adapter reduced test loss by 4.00% and raised ROUGE-L from 0.2584 to 0.3006.** The model assigned higher probability to reference answers on average. A classification Test example below shows why better scores alone cannot establish more reliable instruction following.
+
+---
+### Understanding Data
+
+The Databricks Dolly 15K dataset consists of 15,011 human-generated
+instruction-response pairs distributed across eight task categories.
+
+#### Dataset Preview
+
+![Dataset Preview](images/dataset_preview.png)
+
+#### Column Description
+
+| Column | Description |
+|--------|-------------|
+| `instruction` | The task or question provided to the model. |
+| `context` | Optional additional information required to complete the instruction. |
+| `response` | The expected output used for supervised fine-tuning. |
+| `category` | The type of task, such as classification, summarization or question answering. |
+
 ---
 
-## Test results
+### Output
 
-Both runs used the same held-out prompts and greedy decoding with a limit of 100 new tokens per answer. The fine-tuned run used the adapter saved after epoch 1.
+#### Training and Validation Loss
 
-| Metric | Base model | With LoRA | Relative change |
+The following graph illustrates the training and validation loss
+across three epochs compared with the baseline validation loss.
+
+![Training and Validation Loss](images/training_loss.png)
+
+#### Key Observations
+
+- Training loss consistently decreased across all three epochs.
+- Validation loss improved from 2.1944 to 2.1136 during the first epoch.
+- A slight increase in validation loss after the first epoch indicated
+  potential overfitting.
+- The best-performing LoRA adapter was saved at Epoch 1.
+
+
+---
+## Comparing Evaluation Metrics Test results
+
+- Tested with (Side by Side)
+  1. Base Model (Qwen Model)
+  2. Lora Model (LoRa of Qwen Model)
+
+- Both runs used the same Inputs and greedy decoding with a limit of 100 new tokens per answer. 
+- The fine-tuned run used the adapter saved after epoch 1 (the best model having the least Validation Loss among 3 Epochs)
+
+| Metric | Base model (Qwen2.5-0.5B ) | With LoRA | Relative improvement |
 | :--- | ---: | ---: | ---: |
 | Test loss ↓ | 2.0323 | **1.9510** | −4.00% |
 | Perplexity ↓ | 7.6318 | **7.0356** | −7.81% |
@@ -35,13 +79,20 @@ Both runs used the same held-out prompts and greedy decoding with a limit of 100
 | ROUGE-2 F1 ↑ | 0.1528 | **0.1745** | +14.20% |
 | ROUGE-L F1 ↑ | 0.2584 | **0.3006** | +16.33% |
 
-Relative changes use the displayed scores. Arrows indicate the preferred direction.
+> [!NOTE]
+> Arrows indicate the preferred direction.
 
-**How to read the scores**
+---
+#### **How to read the scores**
 
-- **Test loss** measures how well the model predicted each reference token given the prompt and the correct response so far. **Perplexity** expresses that same loss on an exponential scale.
-- **ROUGE** compares the generated answer with the reference. ROUGE-1 measures shared words, ROUGE-2 measures shared word pairs, and ROUGE-L measures words in a shared sequence. The table reports mean F1 scores across examples.
+- **Test loss** measures how well the model predicted each reference token given the prompt and the correct response so far. 
+- **Perplexity** tell How m.
+- **ROUGE** compares the generated answer with the reference.         
+  - ROUGE-1 measures shared words, 
+  - ROUGE-2 measures shared word pairs, and 
+  - ROUGE-L measures words in a shared sequence. The table reports mean F1 scores across examples.
 
+---
 ## Where the model struggled
 
 **Test instruction**
@@ -61,6 +112,7 @@ The base model classified six of seven items correctly. The fine-tuned model omi
 
 This example reveals a failure that the aggregate scores can miss. It leaves open how often this happens across the classification subset.
 
+---
 ## Data preparation
 
 Dolly contains **15,011 examples** across eight categories, including question answering, classification, summarization and creative writing. Of these, 10,544 had an empty context field. Those rows remained eligible because many instructions stand on their own.
@@ -95,6 +147,8 @@ The input section appears only when context is available. At inference time, the
 
 </details>
 
+---
+
 ## Training and checkpoint selection
 
 The experiment ran in a **Kaggle Notebook on a CUDA GPU**. A manual PyTorch training loop used Hugging Face Transformers for the model and tokenizer, PEFT for LoRA, and AdamW for optimization.
@@ -109,7 +163,7 @@ The experiment ran in a **Kaggle Notebook on a CUDA GPU**. A manual PyTorch trai
 | Precision | FP32 weights with FP16 mixed precision and gradient scaling |
 | Gradient clipping | Maximum norm of 1.0 |
 | Checkpoint rule | Save the adapter whenever validation loss reaches a new minimum |
-
+---
 | Checkpoint | Training loss | Validation loss |
 | :--- | ---: | ---: |
 | Base model | — | 2.1944 |
@@ -119,6 +173,7 @@ The experiment ran in a **Kaggle Notebook on a CUDA GPU**. A manual PyTorch trai
 
 Training loss continued to fall after epoch 1 while validation loss rose slightly. This divergence suggests early overfitting. The lowest validation loss determined which adapter was used for the final test comparison.
 
+---
 ## Next steps
 
 1. **Measure classification directly.** Score whether each item appears exactly once and receives the correct label. Report missing items separately.
