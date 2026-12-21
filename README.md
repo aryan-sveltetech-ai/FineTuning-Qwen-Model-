@@ -35,7 +35,7 @@
 - Can a small language model learn to follow instructions more reliably if we update only a fraction of its weights? 
 - This experiment used **Low-Rank Adaptation (LoRA)** to fine-tune the base version of [Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B) on human-written instructions from [Databricks Dolly 15K](https://huggingface.co/datasets/databricks/databricks-dolly-15k).
 
-LoRA kept all 494,032,768 original parameters frozen of base Model and trained 540,672 additional parameters (i.e 0.1093% of Total Parameters) in the attention layers. The same model could then answer each test prompt with the adapter switched off or on.
+LoRA kept all 494,032,768 original parameters frozen of base Model and trained 540,672 additional parameters (i.e 0.1093% of Total Parameters) in the attention layers. The same model could then answer each test prompt with the Lora best model (adapter).
 
 #### Summarizing Overall Results
 
