@@ -16,8 +16,12 @@ Can a small language model learn to follow instructions more reliably if we upda
 
 LoRA kept all 494,032,768 original parameters frozen and trained 540,672 additional parameters in the attention layers. The same model could then answer each test prompt with the adapter switched off or on.
 
+---
+#### Summarizing Overall Results
+
 > [!IMPORTANT]
 > **The adapter reduced test loss by 4.00% and raised ROUGE-L from 0.2584 to 0.3006.** The model assigned higher probability to reference answers on average. A classification example below shows why better scores alone cannot establish more reliable instruction following.
+---
 
 ## Test results
 
