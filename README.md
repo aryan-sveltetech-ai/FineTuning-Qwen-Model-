@@ -41,6 +41,20 @@ instruction-response pairs distributed across eight task categories.
 | `response` | The expected output used for supervised fine-tuning. |
 | `category` | The type of task, such as classification, summarization or question answering. |
 
+#### Check category distribution
+- which is divided into 8 categories, these are
+
+| Category | Meaning |
+|---|---|
+| `open_qa` | Answer general knowledge questions |
+| `closed_qa` | Answer using provided context |
+| `classification` | Classify given information |
+| `summarization` | Summarize text |
+| `information_extraction` | Extract specific information |
+| `brainstorming` | Generate ideas |
+| `creative_writing` | Generate creative content |
+| `general_qa` | Answer general questions and requests |
+
 ---
 ## Comparing Evaluation Metrics Test results
 
