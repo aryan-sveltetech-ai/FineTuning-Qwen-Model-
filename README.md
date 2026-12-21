@@ -4,7 +4,7 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
 ![Hugging Face PEFT](https://img.shields.io/badge/Hugging_Face-PEFT-FFD21E?logo=huggingface)
 ![Kaggle GPU](https://img.shields.io/badge/Kaggle-GPU-087EA4?logo=kaggle&logoColor=white)
-![LoRA rank 8](https://img.shields.io/badge/LoRA-Rank_8-6366F1)
+<!-- ![LoRA rank 8](https://img.shields.io/badge/LoRA-Rank_8-6366F1) -->
 
 · Supervised Instruction fine-tuning · Databricks Dolly 15K · Qwen2.5-0.5B
 
