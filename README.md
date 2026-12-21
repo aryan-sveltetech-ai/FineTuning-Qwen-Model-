@@ -32,7 +32,7 @@ instruction-response pairs distributed across eight task categories.
 ![Dataset Preview](https://github.com/user-attachments/assets/fb26bfc6-42de-46f7-9ab9-a08832215c76)
 
 
-#### Column Description
+#### Input Column Description
 
 | Column | Description |
 |--------|-------------|
@@ -162,6 +162,8 @@ across three epochs compared with the baseline validation loss.
 - A slight increase in validation loss after the first epoch indicated
   potential overfitting.
 - The best-performing LoRA adapter was saved at Epoch 1.
+
+
 | Checkpoint | Training loss | Validation loss |
 | :--- | ---: | ---: |
 | Base model | — | 2.1944 |
