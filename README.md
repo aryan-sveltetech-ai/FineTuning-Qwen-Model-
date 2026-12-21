@@ -29,8 +29,8 @@ The Databricks Dolly 15K dataset consists of 15,011 human-generated
 instruction-response pairs distributed across eight task categories.
 
 #### Dataset Preview
+![Dataset Preview](https://github.com/user-attachments/assets/fb26bfc6-42de-46f7-9ab9-a08832215c76)
 
-![Dataset Preview](images/dataset_preview.png)
 
 #### Column Description
 
@@ -50,7 +50,7 @@ instruction-response pairs distributed across eight task categories.
 The following graph illustrates the training and validation loss
 across three epochs compared with the baseline validation loss.
 
-![Training and Validation Loss](images/training_loss.png)
+![Losses Preview](https://github.com/user-attachments/assets/31948630-4b82-4f97-acf4-80d206f328f3)
 
 #### Key Observations
 
