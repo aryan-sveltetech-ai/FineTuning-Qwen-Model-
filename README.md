@@ -4,6 +4,26 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
 ![Hugging Face PEFT](https://img.shields.io/badge/Hugging_Face-PEFT-FFD21E?logo=huggingface)
 ![Kaggle GPU](https://img.shields.io/badge/Kaggle-GPU-087EA4?logo=kaggle&logoColor=white)
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![Hugging Face](https://img.shields.io/badge/Hugging_Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)
+![Kaggle](https://img.shields.io/badge/Kaggle_GPU-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white)
+![CUDA](https://img.shields.io/badge/NVIDIA_CUDA-76B900?style=for-the-badge&logo=nvidia&logoColor=white)
+
+[![Model](https://img.shields.io/badge/Model-Qwen2.5--0.5B-6366F1?style=flat-square)](https://huggingface.co/Qwen/Qwen2.5-0.5B)
+[![Dataset](https://img.shields.io/badge/Dataset-Databricks_Dolly_15K-FF3621?style=flat-square&logo=databricks&logoColor=white)](https://huggingface.co/datasets/databricks/databricks-dolly-15k)
+![Transformers](https://img.shields.io/badge/Transformers-Hugging_Face-FFD21E?style=flat-square)
+![PEFT](https://img.shields.io/badge/Framework-PEFT-8B5CF6?style=flat-square)
+![LoRA](https://img.shields.io/badge/Fine_Tuning-LoRA-009688?style=flat-square)
+![SFT](https://img.shields.io/badge/Training-SFT-2563EB?style=flat-square)
+
+![Parameters](https://img.shields.io/badge/Base_Parameters-494M-334155?style=flat-square)
+![Trainable](https://img.shields.io/badge/Trainable_Parameters-540.7K-16A34A?style=flat-square)
+![Efficiency](https://img.shields.io/badge/Trainable-0.1093%25-059669?style=flat-square)
+![Rank](https://img.shields.io/badge/LoRA_Rank-8-7C3AED?style=flat-square)
+![Epochs](https://img.shields.io/badge/Epochs-3-D97706?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Completed-success?style=flat-square)
 <!-- ![LoRA rank 8](https://img.shields.io/badge/LoRA-Rank_8-6366F1) -->
 
 · Supervised Instruction fine-tuning · Databricks Dolly 15K · Qwen2.5-0.5B
@@ -19,6 +39,7 @@
 - [Training](#training-and-checkpoint-selection) 
 - [Key Observations](#Key-Observations)  
 - [Loss Metrics](#Information-about-Loss-metrics)
+- [Testing on Custom Data](#Testing-on-Custom-Data)
 
 ---
 
@@ -198,5 +219,10 @@ across three epochs compared with the baseline validation loss.
 | Epoch 3 | 1.9489 | 2.1260 |
 
 Training loss continued to fall after epoch 1 while validation loss rose slightly. This divergence suggests early overfitting. The lowest validation loss determined which adapter was used for the final test comparison.
+
+---
+
+### Testing on Custom Data
+
 
 ---
