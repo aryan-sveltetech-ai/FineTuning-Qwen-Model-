@@ -42,26 +42,6 @@ instruction-response pairs distributed across eight task categories.
 | `category` | The type of task, such as classification, summarization or question answering. |
 
 ---
-
-### Output
-
-#### Training and Validation Loss
-
-The following graph illustrates the training and validation loss
-across three epochs compared with the baseline validation loss.
-
-![Losses Preview](https://github.com/user-attachments/assets/31948630-4b82-4f97-acf4-80d206f328f3)
-
-#### Key Observations
-
-- Training loss consistently decreased across all three epochs.
-- Validation loss improved from 2.1944 to 2.1136 during the first epoch.
-- A slight increase in validation loss after the first epoch indicated
-  potential overfitting.
-- The best-performing LoRA adapter was saved at Epoch 1.
-
-
----
 ## Comparing Evaluation Metrics Test results
 
 - Tested with (Side by Side)
@@ -104,7 +84,7 @@ across three epochs compared with the baseline validation loss.
 | Expected groups | Truck, bicycle, unicycle, wagon | Airplane, jet, helicopter |
 | Base model, regrouped | **Airplane**, truck, bicycle, unicycle, wagon | Jet, helicopter |
 
-**Fine-tuned response, verbatim**
+**Fine-tuned response**
 
 > Airplane, bicycle, unicycle, jet, wagon, helicopter
 
@@ -113,15 +93,15 @@ The base model classified six of seven items correctly. The fine-tuned model omi
 This example reveals a failure that the aggregate scores can miss. It leaves open how often this happens across the classification subset.
 
 ---
-## Data preparation
+## Data preparation and Preprocessing
 
-Dolly contains **15,011 examples** across eight categories, including question answering, classification, summarization and creative writing. Of these, 10,544 had an empty context field. Those rows remained eligible because many instructions stand on their own.
+Dolly contains **15,011 examples** across eight categories, including question answering, classification, summarization and creative writing Tasks. Of these, 10,544 had an empty context field. Those rows remained eligible because many instructions stand on their own.
 
 | Stage | Decision |
 | :--- | :--- |
 | Clean | Trim surrounding whitespace and keep one answer per unique formatted prompt to prevent exact prompt overlap across splits. |
-| Sample | Select 2,000 examples using category-stratified sampling and random seed 42. |
-| Split | Allocate 1,600 examples to training, 200 to validation and 200 to testing before length filtering. |
+| Sample | Select 2,000 examples using category-stratified sampling. |
+| Train-Test Split | Allocate 1,600 examples to training, 200 to validation and 200 to testing before length filtering. |
 | Filter | Exclude sequences over 512 tokens from each split to avoid cutting off answers. This removed 103 training rows, leaving **1,497 training examples**. |
 | Batch | Pad each batch to its longest sequence. Mask prompt and padding labels with `-100` so only the answer and end token contribute to the loss. |
 
@@ -163,7 +143,25 @@ The experiment ran in a **Kaggle Notebook on a CUDA GPU**. A manual PyTorch trai
 | Precision | FP32 weights with FP16 mixed precision and gradient scaling |
 | Gradient clipping | Maximum norm of 1.0 |
 | Checkpoint rule | Save the adapter whenever validation loss reaches a new minimum |
+
 ---
+
+### Output
+
+#### Training and Validation Loss
+
+The following graph illustrates the training and validation loss
+across three epochs compared with the baseline validation loss.
+
+![Losses Preview](https://github.com/user-attachments/assets/31948630-4b82-4f97-acf4-80d206f328f3)
+
+#### Key Observations
+
+- Training loss consistently decreased across all three epochs.
+- Validation loss improved from 2.1944 to 2.1136 during the first epoch.
+- A slight increase in validation loss after the first epoch indicated
+  potential overfitting.
+- The best-performing LoRA adapter was saved at Epoch 1.
 | Checkpoint | Training loss | Validation loss |
 | :--- | ---: | ---: |
 | Base model | — | 2.1944 |
@@ -174,10 +172,3 @@ The experiment ran in a **Kaggle Notebook on a CUDA GPU**. A manual PyTorch trai
 Training loss continued to fall after epoch 1 while validation loss rose slightly. This divergence suggests early overfitting. The lowest validation loss determined which adapter was used for the final test comparison.
 
 ---
-## Next steps
-
-1. **Measure classification directly.** Score whether each item appears exactly once and receives the correct label. Report missing items separately.
-2. **Break results down by task.** Compare both models within each Dolly category to identify which tasks benefited and which regressed.
-3. **Check answer length.** Count generations that reached the 100-token cap and repeat those comparisons with a higher limit.
-
-The strongest result from this run is that a small adapter improved reference prediction and text overlap on the filtered test set. The next experiment should measure how often the model actually completes each requested task.
