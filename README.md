@@ -124,7 +124,7 @@ instruction-response pairs distributed across eight task categories.
 
 > Airplane, bicycle, unicycle, jet, wagon, helicopter
 
-The base model classified six of seven items correctly. The fine-tuned model omitted the truck and gave no category labels. It repeated words from the reference, so it could still earn word-overlap credit without completing the task.
+The base model classified six of seven items correctly. The fine-tuned model repeats all items to both category labels. It repeated words from the reference, so it could still earn word-overlap credit without completing the task.
 
 This example reveals a failure that the aggregate scores can miss. It leaves open how often this happens across the classification subset.
 
