@@ -122,7 +122,8 @@ instruction-response pairs distributed across eight task categories.
 
 **Fine-tuned response**
 
-> Airplane, bicycle, unicycle, jet, wagon, helicopter
+>  Ground transportation: airplane, truck, bicycle, unicycle, jet, wagon, helicopter
+> Aviation transportation: airplane, truck, bicycle, unicycle, jet, wagon, helicopter
 
 The base model classified six of seven items correctly. The fine-tuned model repeats all items to both category labels. It repeated words from the reference, so it could still earn word-overlap credit without completing the task.
 
