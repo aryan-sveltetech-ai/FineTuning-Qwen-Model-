@@ -213,6 +213,15 @@ Training loss continued to fall after epoch 1 while validation loss rose slightl
 ---
 
 ### Testing on Custom Data
-
-
+- using a function called ask_model() which uses inference function,
+- we can test the model on our Custom Data, like
+```
+print(ask_model(
+    "Explain artificial intelligence in simple words."
+))
+```
+- Finetuned Model Output
+```
+Artificial intelligence is a branch of computer science that focuses on creating machines that can perform tasks that normally require human intelligence.
+```
 ---
