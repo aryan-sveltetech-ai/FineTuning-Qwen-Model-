@@ -109,6 +109,8 @@ instruction-response pairs distributed across eight task categories.
 ---
 ## Where the model struggled
 
+<img width="1358" height="681" alt="Screenshot 2026-12-22 114647" src="https://github.com/user-attachments/assets/7a0c6827-da5e-4276-a5de-5988d9e2feaf" />
+
 **Test instruction**
 
 > Classify each of these as ground transportation or aviation transportation: airplane, truck, bicycle, unicycle, jet, wagon, helicopter.
